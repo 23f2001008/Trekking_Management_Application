@@ -48,7 +48,7 @@ Admin cannot self-register — this account is seeded automatically by `init_db(
   difficulty/location, book treks (overbooking is prevented at the database
   level), cancel bookings, view booking history, edit profile.
 
-## Key design notes (for viva prep)
+## Key design notes 
 - A single `user` table stores Admin/Staff/User rows, distinguished by a `role`
   column — this keeps auth logic in one place instead of three parallel tables.
 - Overbooking is prevented in `user_book_trek()`: the `UPDATE trek SET
