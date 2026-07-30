@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Admin Dashboard</h3>
+
+{% if pending_staff > 0 %}
+<div class="alert alert-warning">
+    You have {{ pending_staff }} staff registration(s) awaiting approval.
+    <a href="{{ url_for('admin_staff') }}">Review now</a>
+</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_treks }}</div>
+            <div class="text-muted">Total Treks</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_users }}</div>
+            <div class="text-muted">Total Trekkers</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_staff }}</div>
+            <div class="text-muted">Total Staff</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_bookings }}</div>
+            <div class="text-muted">Total Bookings</div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('admin_add_trek') }}" class="btn btn-dark">+ Add New Trek</a>
+    <a href="{{ url_for('admin_treks') }}" class="btn btn-outline-dark">Manage Treks</a>
+</div>
+{% endblock %}

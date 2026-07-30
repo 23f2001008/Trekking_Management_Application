@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}All Bookings{% endblock %}
+{% block content %}
+<h3 class="mb-3">All Bookings</h3>
+<div class="table-responsive">
+<table class="table table-bordered bg-white">
+    <thead class="table-light">
+        <tr><th>Booking ID</th><th>Trekker</th><th>Trek</th><th>Booking Date</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.user_name }}</td>
+            <td>{{ b.trek_name }}</td>
+            <td>{{ b.booking_date[:16].replace('T', ' ') }}</td>
+            <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">No bookings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

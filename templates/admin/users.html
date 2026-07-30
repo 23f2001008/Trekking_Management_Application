@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h3 class="mb-3">Manage Trekkers</h3>
+<form method="GET" class="mb-3 d-flex" style="max-width: 400px;">
+    <input type="text" name="q" class="form-control me-2" placeholder="Search by name or email" value="{{ q }}">
+    <button class="btn btn-dark">Search</button>
+</form>
+<div class="table-responsive">
+<table class="table table-bordered bg-white">
+    <thead class="table-light">
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.contact or '—' }}</td>
+            <td>
+                {% if u.is_blacklisted %}
+                    <span class="badge bg-danger">Blacklisted</span>
+                {% else %}
+                    <span class="badge bg-success">Active</span>
+                {% endif %}
+            </td>
+            <td>
+                <form method="POST" action="{{ url_for('admin_blacklist', user_id=u.id) }}">
+                    <button class="btn btn-sm btn-outline-danger">
+                        {{ 'Reinstate' if u.is_blacklisted else 'Blacklist' }}
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">No users found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Browse Treks{% endblock %}
+{% block content %}
+<h3 class="mb-3">Available Treks</h3>
+
+<form method="GET" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <select name="difficulty" class="form-select">
+            <option value="">All Difficulties</option>
+            {% for d in ['Easy', 'Moderate', 'Hard'] %}
+            <option value="{{ d }}" {% if difficulty == d %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="location" class="form-control" placeholder="Filter by location" value="{{ location }}">
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-dark w-100">Filter</button>
+    </div>
+</form>
+
+<div class="row g-3">
+    {% for t in treks %}
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>{{ t.name }}</h5>
+            <p class="mb-1 text-muted">{{ t.location }} · {{ t.difficulty }} · {{ t.duration }} days</p>
+            <p class="mb-1">{{ t.start_date }} to {{ t.end_date }}</p>
+            <p class="mb-2">Slots available: <strong>{{ t.available_slots }}</strong> / {{ t.total_slots }}</p>
+            {% if t.description %}<p class="text-muted small">{{ t.description }}</p>{% endif %}
+            <form method="POST" action="{{ url_for('user_book_trek', trek_id=t.id) }}">
+                <button class="btn btn-sm btn-dark" {% if t.available_slots <= 0 %}disabled{% endif %}>
+                    {% if t.available_slots <= 0 %}Fully Booked{% else %}Book Now{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No open treks match your filters.</p>
+    {% endfor %}
+</div>
+{% endblock %}

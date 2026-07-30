@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h3 class="mb-3">Search Treks, Staff & Users</h3>
+<form method="GET" class="mb-4 d-flex" style="max-width: 400px;">
+    <input type="text" name="q" class="form-control me-2" placeholder="Search anything..." value="{{ q }}">
+    <button class="btn btn-dark">Search</button>
+</form>
+
+{% if q %}
+<h5>Treks</h5>
+<ul class="list-group mb-4">
+    {% for t in treks %}
+    <li class="list-group-item">{{ t.name }} — {{ t.location }} ({{ t.status }})</li>
+    {% else %}
+    <li class="list-group-item text-muted">No matching treks.</li>
+    {% endfor %}
+</ul>
+
+<h5>Staff</h5>
+<ul class="list-group mb-4">
+    {% for s in staff %}
+    <li class="list-group-item">{{ s.name }} — {{ s.email }}</li>
+    {% else %}
+    <li class="list-group-item text-muted">No matching staff.</li>
+    {% endfor %}
+</ul>
+
+<h5>Users</h5>
+<ul class="list-group mb-4">
+    {% for u in users %}
+    <li class="list-group-item">{{ u.name }} — {{ u.email }}</li>
+    {% else %}
+    <li class="list-group-item text-muted">No matching users.</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

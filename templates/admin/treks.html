@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Manage Treks{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Manage Treks</h3>
+    <a href="{{ url_for('admin_add_trek') }}" class="btn btn-dark">+ Add Trek</a>
+</div>
+
+<div class="table-responsive">
+<table class="table table-bordered bg-white">
+    <thead class="table-light">
+        <tr>
+            <th>ID</th><th>Name</th><th>Location</th><th>Difficulty</th>
+            <th>Slots</th><th>Staff</th><th>Status</th><th>Dates</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in treks %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.location }}</td>
+            <td>{{ t.difficulty }}</td>
+            <td>{{ t.available_slots }} / {{ t.total_slots }}</td>
+            <td>{{ t.staff_name if t.staff_name else '—' }}</td>
+            <td><span class="badge bg-secondary">{{ t.status }}</span></td>
+            <td>{{ t.start_date }} to {{ t.end_date }}</td>
+            <td>
+                <a href="{{ url_for('admin_edit_trek', trek_id=t.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{{ url_for('admin_assign_staff', trek_id=t.id) }}" class="btn btn-sm btn-outline-secondary">Assign Staff</a>
+                {% if t.status == 'Pending' %}
+                <form method="POST" action="{{ url_for('admin_approve_trek', trek_id=t.id) }}" style="display:inline">
+                    <button class="btn btn-sm btn-outline-success">Approve</button>
+                </form>
+                {% endif %}
+                <form method="POST" action="{{ url_for('admin_delete_trek', trek_id=t.id) }}" style="display:inline"
+                      onsubmit="return confirm('Delete this trek?');">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted">No treks created yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
