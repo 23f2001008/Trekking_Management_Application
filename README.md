@@ -30,6 +30,7 @@ The `trekking.db` SQLite file and the default admin account are created
 automatically the first time you run `app.py`. Delete `trekking.db` any time
 to reset the database.
 
+
 ## Default admin login
 ```
 email: admin@trekking.com
@@ -70,4 +71,5 @@ templates/
     staff/               - dashboard, trek_detail
     user/                - dashboard, treks, profile
 static/                  - (reserved for any custom CSS/images you add)
-```
+
+![alt text](image-1.png)
